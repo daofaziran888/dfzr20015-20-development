@@ -9,6 +9,22 @@
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
+        <RouterLink
+          v-if="meta.key === 'marker' || meta.key === 'task_assign'"
+          class="btn primary"
+          data-testid="open-gps-retest"
+          :to="'/gps-retest'"
+        >
+          GPS精度复测调度
+        </RouterLink>
+        <RouterLink
+          v-if="meta.key === 'marker'"
+          class="btn"
+          data-testid="open-gps-mobile-entry"
+          to="/m/gps-retest"
+        >
+          手机复测入口
+        </RouterLink>
         <button class="btn" data-testid="export" type="button" @click="exportRows">
           导出{{ meta.name }}清单
         </button>
